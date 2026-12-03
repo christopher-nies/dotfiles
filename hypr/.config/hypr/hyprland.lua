@@ -11,7 +11,7 @@ require("workspaces")
 
 local home = os.getenv("HOME")
 local terminal = "kitty"
-local browser = "brave --disable-features=WaylandWpColorManagerV1"
+local browser = "helium-browser --disable-features=WaylandWpColorManagerV1"
 local fileManager = "thunar"
 local launcher = "walker"
 local confDir = home .. "/.config"
@@ -58,7 +58,7 @@ end)
 -------------------------------
 
 hl.env("TERMINAL", "kitty")
-hl.env("BROWSER", "brave")
+hl.env("BROWSER", "helium-browser")
 hl.env("FILE", "thunar")
 hl.env("FILE_MANAGER", "thunar")
 hl.env("XDG_CURRENT_DESKTOP", "Hyprland")
