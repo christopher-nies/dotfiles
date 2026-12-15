@@ -23,7 +23,6 @@ local hyprDir = confDir .. "/hypr"
 
 -- exec (runs on both start and config reload)
 local function on_reload()
-	hl.exec_cmd("elephant")
 	hl.exec_cmd("xrdb -merge " .. home .. "/.Xresources")
 	hl.exec_cmd("gsettings set org.gnome.desktop.interface gtk-theme 'gruvbox-dark-gtk'")
 	hl.exec_cmd("gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'")
@@ -41,7 +40,15 @@ hl.on("hyprland.start", function()
 	hl.exec_cmd("wlsunset -l 51.2 -L 8.1")
 	hl.exec_cmd("ydotoold")
 	hl.exec_cmd("nextcloud")
-	hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
+	-- systemd services (elephant, which launches apps for walker) need the session env, or
+	-- Chromium/Electron apps fall back to XWayland. uwsm login: uwsm already exported ~/.config/uwsm/env,
+	-- finalize adds WAYLAND_DISPLAY/DISPLAY. Plain login: push Hyprland's whole env, then restart elephant.
+	-- elephant (walker's backend) runs as the systemd user service elephant.service
+	-- (Restart=on-failure); never start it here too, or two copies watch the clipboard
+	hl.exec_cmd(
+		"if uwsm check is-active hyprland.desktop; then uwsm finalize; "
+			.. "else dbus-update-activation-environment --systemd --all && systemctl --user restart elephant.service; fi"
+	)
 	hl.exec_cmd("walker --gapplication-service")
 	hl.exec_cmd("swayosd-server")
 	hl.exec_cmd("wl-paste --type text --watch cliphist store")
@@ -57,21 +64,21 @@ end)
 ---- ENVIRONMENT VARIABLES ----
 -------------------------------
 
-hl.env("TERMINAL", "kitty")
-hl.env("BROWSER", "helium-browser")
-hl.env("FILE", "thunar")
-hl.env("FILE_MANAGER", "thunar")
 hl.env("XDG_CURRENT_DESKTOP", "Hyprland")
-hl.env("XCURSOR_SIZE", "24")
-hl.env("XCURSOR_THEME", "Bibata-Modern-Ice")
-hl.env("HYPRCURSOR_SIZE", "24")
-hl.env("HYPRCURSOR_THEME", "Bibata-Modern-Ice")
-hl.env("QT_QPA_PLATFORM", "wayland")
-hl.env("QT_QPA_PLATFORMTHEME", "qt5ct")
-hl.env("QT_SCALE_FACTOR", "1")
-hl.env("QT_AUTO_SCREEN_SCALE_FACTOR", "0")
-hl.env("SDL_VIDEODRIVER", "wayland")
-hl.env("CLUTTER_BACKEND", "wayland")
+-- Everything else lives in ~/.config/uwsm/env and env-hyprland (one source of truth).
+-- Under uwsm these are already set; on a plain Hyprland login this loads the same values.
+for _, name in ipairs({ "env", "env-hyprland" }) do
+	local f = io.open(confDir .. "/uwsm/" .. name, "r")
+	if f then
+		for line in f:lines() do
+			local k, v = line:match("^%s*export%s+([%w_]+)=(.-)%s*$")
+			if k then
+				hl.env(k, (v:gsub('^"(.*)"$', "%1")))
+			end
+		end
+		f:close()
+	end
+end
 
 -- Workaround for the 0.57.0 regression on older Intel iGPUs: the new default
 -- (true) advertises only no-alpha dmabuf formats, so kitty and other EGL apps
