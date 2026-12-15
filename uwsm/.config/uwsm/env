@@ -1,0 +1,15 @@
+# Session environment. uwsm exports it to systemd and D-Bus, so apps started
+# by services (elephant/walker) get it too. hyprland.lua also reads this file,
+# so a plain (non-uwsm) Hyprland login gets the same values.
+export TERMINAL=kitty
+export BROWSER=helium-browser
+export FILE=thunar
+export FILE_MANAGER=thunar
+export XCURSOR_SIZE=24
+export XCURSOR_THEME=Bibata-Modern-Ice
+export QT_QPA_PLATFORM=wayland
+export QT_QPA_PLATFORMTHEME=qt5ct
+export QT_SCALE_FACTOR=1
+export QT_AUTO_SCREEN_SCALE_FACTOR=0
+export SDL_VIDEODRIVER=wayland
+export CLUTTER_BACKEND=wayland

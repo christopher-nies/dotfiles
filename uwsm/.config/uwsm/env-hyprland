@@ -1,0 +1,3 @@
+# Hyprland-only variables (Hyprland wiki: HYPR* and AQ_* go here)
+export HYPRCURSOR_SIZE=24
+export HYPRCURSOR_THEME=Bibata-Modern-Ice
