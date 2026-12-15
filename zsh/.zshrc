@@ -277,6 +277,7 @@ alias pai='bun /home/chris/.claude/PAI/TOOLS/pai.ts'
 
 # LifeOS launch command (added by LifeOS setup 2026-07-14)
 alias lifeos='bun /home/chris/.claude/LIFEOS/TOOLS/lifeos.ts -s /home/chris/.claude/LIFEOS/LIFEOS_SYSTEM_PROMPT.md'
+alias los='lifeos'
 
 # bat — syntax-highlighted pager and cat/man replacement
 alias cat='bat'
