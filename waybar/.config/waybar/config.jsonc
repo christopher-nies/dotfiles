@@ -15,7 +15,7 @@
     // "mpd",
     // "idle_inhibitor",
     "custom/updates",
-    "custom/timer",
+    // "custom/timer",
     // "pulseaudio",
     "network",
     // "power-profiles-daemon",
