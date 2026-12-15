@@ -397,6 +397,11 @@ hl.window_rule({
 	match = { class = [[^md\.obsidian\.Obsidian$]], title = [[^[Ss]ettings( - .*)?$]] },
 	float = true,
 })
+hl.window_rule({
+	name = "obsidian-community-plugins",
+	match = { class = [[^md\.obsidian\.Obsidian$]], title = [[^[Cc]ommunity plugins( - .*)?$]] },
+	float = true,
+})
 
 -- Suppress maximize requests from all apps
 hl.window_rule({
