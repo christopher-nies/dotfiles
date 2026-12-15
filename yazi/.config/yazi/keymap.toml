@@ -1,13 +1,13 @@
 # Copy yanked files to the system clipboard
 [[mgr.prepend_keymap]]
 on  = "y"
-run = [ "yank", 'plugin clipboard -- --action=copy' ]
+run = [ "yank", 'plugin sysclip -- --action=copy' ]
 desc = "Copy yanked files to system clipboard"
 
 # Paste files from the system clipboard into the current directory
 [[mgr.prepend_keymap]]
 on  = "<C-p>"
-run = [ 'plugin clipboard -- --action=paste' ]
+run = [ 'plugin sysclip -- --action=paste' ]
 desc = "Paste files from system clipboard"
 
 # Next 5 files
